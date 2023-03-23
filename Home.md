@@ -43,6 +43,10 @@ docker run -d --name iot-tdenginev3 --hostname="linux8" -v /home/taos/logv3:/var
 # 或者用tdenginegui连接上去，进行创建，连接IP：192.168.1.11，连接端口：6041，连接账号：root，连接默认密码：taosdata。
 CREATE DATABASE thinglinks KEEP 365 DURATION 10 BUFFER 16 WAL_LEVEL 1;
 ```
+## nacos
+```
+docker run --name iotnacos --restart=always -d -p 8848:8848 -p 9848:9848 -p 9849:9849 --env MODE=standalone --env NACOS_SERVER_IP=192.168.1.11 nacos/nacos-server
+```
 ## RocketMQ
 ```
 # 运行mqnamesrv
