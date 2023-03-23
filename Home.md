@@ -15,9 +15,10 @@ docker rm mysqltemp
 # 将数据文件挂载到/home/mysqliot/datadir，将配置文件挂载到/home/mysqliot/my.cnf，
 # MYSQL_ROOT_PASSWORD设置密码，账号默认是root。
 # 将端口3306映射到3307，
+# --lower-case-table-names=1 忽略大小写
 # 比如这个连接字符串
 # jdbc:mysql://192.168.1.11:3308/thinglinks?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
-docker run --privileged=true --name iot-mysql --restart=always -p 3307:3306 -v /home/mysqliot/datadir:/var/lib/mysql -v /home/mysqliot/my.cnf:/etc/mysql/my.cnf -e MYSQL_ROOT_PASSWORD=youpasswd -d mysql:5.7
+docker run --privileged=true --name iot-mysql --restart=always -p 3307:3306 -v /home/mysqliot/datadir:/var/lib/mysql -v /home/mysqliot/my.cnf:/etc/mysql/my.cnf -e MYSQL_ROOT_PASSWORD=youpasswd -d mysql:5.7 --lower-case-table-names=1 
 ```
 ## redis
 ```
